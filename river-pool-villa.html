@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>River Pool Villa — Namia River Retreat</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gotu&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+<style>
+  :root{
+    --bg:#ffffff;
+    --sand:#cdbca9;
+    --sand-light:#e7ddd0;
+    --sand-soft:#f3ece3;
+    --ink:#3a342c;
+    --muted:#8a8070;
+    --line:#d8cdbd;
+    --accent:#b08a6a;
+    --accent-dark:#9a7554;
+    --terracotta:#c58a63;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Open Sans',sans-serif;
+    color:var(--ink);
+    background:var(--bg);
+    font-weight:400;
+    font-size:16px;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,h4,.serif{font-family:'Gotu',sans-serif;font-weight:400}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+  .eyebrow{
+    font-size:14px;letter-spacing:2.1px;text-transform:uppercase;
+    color:var(--muted);font-weight:500;
+  }
+  .btn{
+    display:inline-block;padding:13px 32px;border:1px solid var(--ink);
+    color:var(--ink);text-decoration:none;font-size:12px;letter-spacing:2.4px;
+    text-transform:uppercase;background:transparent;cursor:pointer;
+    transition:.3s;font-family:'Open Sans',sans-serif;font-weight:500;
+  }
+  .btn:hover{background:var(--ink);color:#fff}
+  .btn-solid{background:var(--terracotta);border-color:var(--terracotta);color:var(--ink)}
+  .btn-solid:hover{background:var(--accent-dark);border-color:var(--accent-dark);color:var(--ink)}
+
+  /* ---------- Header ---------- */
+  header{
+    position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);
+    backdrop-filter:blur(8px);border-bottom:1px solid var(--line);
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;height:78px}
+  .nav-links{display:flex;gap:34px;list-style:none}
+  .nav-links a{
+    text-decoration:none;color:var(--ink);font-size:12px;letter-spacing:.18em;
+    text-transform:uppercase;font-weight:400;transition:.3s;
+  }
+  .nav-links a:hover{color:var(--accent)}
+  .brand{text-align:center;line-height:1}
+  .brand .name{font-family:'Gotu',sans-serif;font-size:26px;letter-spacing:.42em;}
+  .brand .sub{font-size:8px;letter-spacing:.42em;color:var(--muted);margin-top:5px;font-weight:400}
+
+  /* ---------- Hero ---------- */
+  .hero{display:grid;grid-template-columns:1fr 1.25fr;align-items:center;gap:60px;padding:70px 0 90px}
+  .hero-copy .eyebrow{margin-bottom:18px}
+  .hero-copy h1{font-size:30px;letter-spacing:.75px;margin-bottom:26px;line-height:1.2}
+  .hero-copy p{color:var(--muted);max-width:420px;font-size:16px;line-height:1.5}
+  .hero-img{height:440px;border-radius:2px;overflow:hidden}
+  .hero-img img{width:100%;height:100%;object-fit:cover;display:block}
+
+  /* ---------- Overview ---------- */
+  .overview{text-align:center;padding:30px 0 70px}
+  .overview h2{font-size:24px;letter-spacing:.6px;text-transform:uppercase;margin-bottom:22px;line-height:1.33}
+  .overview p{color:var(--muted);max-width:620px;margin:0 auto;font-size:16px;line-height:1.5}
+  .overview .dims{margin-top:10px;color:var(--ink);font-size:14px}
+
+  /* ---------- Facilities / Amenities ---------- */
+  .fa{display:grid;grid-template-columns:1fr 1fr;max-width:760px;margin:10px auto 90px;gap:60px;text-align:center}
+  .fa h3{font-size:24px;letter-spacing:.6px;line-height:1.33;text-transform:uppercase;color:var(--ink);margin-bottom:24px;font-family:'Gotu',sans-serif;font-weight:400}
+  .fa ul{list-style:none;display:flex;flex-direction:column;gap:11px}
+  .fa li{font-size:16px;line-height:1.5;color:var(--ink)}
+
+  /* ---------- Stay Includes ---------- */
+  .includes{background:var(--sand-light);padding:72px 0}
+  .includes-head{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start;margin-bottom:44px}
+  .includes-head h2{font-size:24px;letter-spacing:.6px;line-height:1.33;text-transform:uppercase}
+  .includes-head p{color:#6f6657;font-size:16px;line-height:1.5;max-width:480px;justify-self:end;text-align:right}
+  .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:26px}
+  .card{text-align:center}
+  .card .ph{height:200px;overflow:hidden;margin-bottom:18px}
+  .card .ph img{width:100%;height:100%;object-fit:cover;display:block;transition:.5s}
+  .card:hover .ph img{transform:scale(1.05)}
+  .card h4{font-size:20px;margin-bottom:10px;letter-spacing:.02em;line-height:1.3}
+  .card p{font-size:14px;color:#6f6657;line-height:1.625}
+
+  /* ---------- Gallery ---------- */
+  .gallery{padding:70px 0 40px}
+  .villa-swiper{width:100%;max-width:2100px;margin:0 auto}
+  .villa-swiper .swiper-wrapper{align-items:flex-start}
+  .villa-swiper .swiper-slide{
+    width:min(683px,88vw);
+    transform:scale(.88);
+    transform-origin:center top;
+    transition:transform .9s ease;
+    will-change:transform;
+  }
+  .villa-swiper .swiper-slide img{
+    width:100%;height:470px;object-fit:cover;object-position:top;display:block;
+  }
+  .villa-swiper .swiper-slide-active{transform:scale(1)}
+  .gallery-nav{display:flex;align-items:center;justify-content:center;gap:18px;margin:40px auto;width:fit-content}
+  .gallery-nav button{background:none;border:none;cursor:pointer;font-size:18px;color:var(--muted);transition:.3s;line-height:1;padding:4px 8px}
+  .gallery-nav button:hover{color:var(--ink)}
+  .g-frac{font-size:13px;letter-spacing:.2em;color:var(--muted);min-width:56px;text-align:center}
+  .center-btn{text-align:center;margin:30px 0 70px}
+
+  /* ---------- Direct Booking ---------- */
+  .booking{background:var(--sand-soft);padding:70px 0}
+  .booking-inner{display:grid;grid-template-columns:75% 25%;grid-template-rows:minmax(0,1fr);align-items:stretch;gap:0;max-width:1100px;height:432px;margin:0 auto;overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,.08)}
+  .booking-inner img{width:100%;height:100%;object-fit:cover;display:block;min-height:0}
+  .booking-text{background:#fff;padding:18px 26px;display:flex;flex-direction:column;justify-content:center;text-align:center}
+  .booking-text h2{font-size:30px;letter-spacing:.75px;text-transform:uppercase;margin-bottom:16px;line-height:1.2}
+  .booking-text p{color:var(--muted);font-size:14px;line-height:1.55;margin:0 auto 16px}
+  .booking-text .btn{padding:11px 26px}
+
+  /* ---------- Other Villas ---------- */
+  .others{background:var(--sand);padding:68px 0}
+  .others h2{font-size:30px;letter-spacing:.75px;line-height:1.2;color:#4a4236;margin-bottom:40px}
+  .villa-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+  .villa .ph{aspect-ratio:4/3;overflow:hidden;margin-bottom:22px}
+  .villa .ph img{width:100%;height:100%;object-fit:cover;display:block;transition:.5s}
+  .villa:hover .ph img{transform:scale(1.04)}
+  .villa h3{font-size:30px;letter-spacing:.75px;line-height:1.2;text-transform:uppercase;color:#4a4236;font-family:'Gotu',sans-serif;font-weight:400;margin-bottom:14px}
+  .villa p{font-size:14px;font-weight:300;line-height:1.625;color:#6a6152;max-width:460px;margin-bottom:22px}
+
+  /* ---------- Footer image ---------- */
+  .footer-img{height:280px;overflow:hidden}
+  .footer-img img{width:100%;height:100%;object-fit:cover;display:block}
+
+  /* ---------- Responsive ---------- */
+  @media(max-width:900px){
+    .nav-links{display:none}
+    .hero{grid-template-columns:1fr;gap:34px;padding:44px 0}
+    .hero-img{height:300px;order:-1}
+    .fa{grid-template-columns:1fr;gap:40px}
+    .cards{grid-template-columns:1fr 1fr}
+    .includes-head{grid-template-columns:1fr}
+    .includes-head p{text-align:left;justify-self:start}
+    .gallery-row{flex-direction:column;align-items:center;gap:10px}
+    .gallery-row .g1,.gallery-row .g2,.gallery-row .g3{width:100%;height:240px}
+    .booking-inner{grid-template-columns:1fr}
+    .villa-grid{grid-template-columns:1fr}
+    .wrap{padding:0 22px}
+  }
+  @media(max-width:560px){.cards{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<!-- Hero -->
+<section class="wrap hero">
+  <div class="hero-copy">
+    <div class="eyebrow">River Pool Villa · One Bedroom</div>
+    <h1>River Pool Villa</h1>
+    <p>In your own private sanctuary, lose yourself in a book by the pool, sip a refreshing cocktail as the sun sets, and let the unhurried rhythm of riverside life draw you into the present. As night falls, ease into a restful sleep with a soothing in-villa ritual of your choice — a warm Vietnamese herbal bath or a comforting cup of herbal tea.</p>
+  </div>
+  <div class="hero-img">
+    <img src="assets/img_02.jpg" alt="River Pool Villa bedroom with river view">
+  </div>
+</section>
+
+<!-- Overview -->
+<section class="wrap overview">
+  <h2>Overview</h2>
+  <p>One-bedroom riverfront villa with private pool, direct Thu Bon river views, terrace lounge, and sunken bathtub. Perfect for solo, couples, or people on a gentle resort and wellbeing break.</p>
+  <p class="dims">Indoor: 80 sqm &nbsp;|&nbsp; Outdoor: 130 sqm &nbsp;|&nbsp; Total space: 210 sqm</p>
+</section>
+
+<!-- Facilities & Amenities -->
+<section class="wrap fa">
+  <div>
+    <h3>Facilities</h3>
+    <ul>
+      <li>Private pool</li>
+      <li>Sunken bathtub</li>
+      <li>Terrace &amp; sun loungers</li>
+      <li>Indoor &amp; Outdoor shower</li>
+      <li>Ensuite bathroom</li>
+    </ul>
+  </div>
+  <div>
+    <h3>Amenities</h3>
+    <ul>
+      <li>Artisan coffee &amp; tea &amp; local snacks</li>
+      <li>Complimentary non-alcoholic minibar</li>
+      <li>Bath amenities</li>
+      <li>Smart television</li>
+      <li>Wireless internet &amp; aircon</li>
+    </ul>
+  </div>
+</section>
+
+<!-- Your Stay Includes -->
+<section class="includes">
+  <div class="wrap">
+    <div class="includes-head">
+      <h2>Your Stay Includes</h2>
+      <p>Every stay at Namia River Retreat includes a<br>complimentary collection of curated activities and rituals.</p>
+    </div>
+    <div class="cards">
+      <div class="card">
+        <div class="ph"><img src="assets/img_05.jpg" alt="All-day breakfast"></div>
+        <h4>All-day breakfast</h4>
+        <p>Seasonal, sustainable buffet at The<br>Merchant Restaurant or in-villa<br>breakfast at any time.</p>
+      </div>
+      <div class="card">
+        <div class="ph"><img src="assets/img_03.jpg" alt="Wellness Journey"></div>
+        <h4>Wellness Journey</h4>
+        <p>A daily 90-minute treatment<br>inspired by Vietnamese Herbology,<br>traditional therapies and<br>mindful practices.</p>
+      </div>
+      <div class="card">
+        <div class="ph"><img src="assets/img_09.jpg" alt="Local Cultural Activities"></div>
+        <h4>Local Cultural Activities</h4>
+        <p>Guided bamboo bicycle trails,<br>basket boat ride and sunset river<br>boat, crafted to connect people,<br>cultures and souls.</p>
+      </div>
+      <div class="card">
+        <div class="ph"><img src="assets/img_08.jpg" alt="Personal Hoi An Hosts"></div>
+        <h4>Personal Hoi An Hosts</h4>
+        <p>Your local companions, sharing<br>authentic stories and the<br>unhurried charm of Hoi An.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Gallery -->
+<section class="gallery">
+  <div class="swiper villa-swiper">
+    <div class="swiper-wrapper">
+      <div class="swiper-slide"><img src="assets/img_13.jpg" alt="Villa interior"></div>
+      <div class="swiper-slide"><img src="assets/img_11.jpg" alt="Living room with riverside view"></div>
+      <div class="swiper-slide"><img src="assets/img_21.jpg" alt="Pool terrace loungers"></div>
+      <div class="swiper-slide"><img src="assets/img_12.jpg" alt="Bedroom"></div>
+      <div class="swiper-slide"><img src="assets/img_15.jpg" alt="Private pool"></div>
+      <div class="swiper-slide"><img src="assets/img_16.jpg" alt="Terrace loungers"></div>
+      <div class="swiper-slide"><img src="assets/img_20.jpg" alt="Villa with pool view"></div>
+    </div>
+  </div>
+  <div class="gallery-nav">
+    <button class="g-prev" aria-label="Previous">&lt;</button>
+    <span class="g-frac"></span>
+    <button class="g-next" aria-label="Next">&gt;</button>
+  </div>
+  <div class="center-btn"><a href="#" class="btn btn-solid">Book Now</a></div>
+</section>
+
+<!-- Direct Booking Offer -->
+<section class="booking">
+  <div class="wrap">
+    <div class="booking-inner">
+      <img src="assets/img_17.jpg" alt="Basket boat river ride">
+      <div class="booking-text">
+        <h2>Direct Booking Offer</h2>
+        <p>Stay 3 nights, get complimentary one-way transfer from Danang Airport to Namia or vice versa.</p>
+        <div><a href="#" class="btn">See More</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Other Pool Villas -->
+<section class="others">
+  <div class="wrap">
+    <h2>Other Pool Villas</h2>
+    <div class="villa-grid">
+      <div class="villa">
+        <div class="ph"><img src="assets/img_20.jpg" alt="Nipa Pool Villa"></div>
+        <h3>Nipa Pool Villa</h3>
+        <p>A one-bedroom private pool villa with Nipa palm forest views. Perfect for a mindful wellness retreat in Hoi An.</p>
+        <a href="#" class="btn">See More</a>
+      </div>
+      <div class="villa">
+        <div class="ph"><img src="assets/img_19.jpg" alt="River Family Villa"></div>
+        <h3>River Family Villa</h3>
+        <p>A two-bedroom riverfront family villa with private pool, river views, and terrace loungers. Ideal for family stays at a luxury riverside wellness-inclusive resort in Hoi An.</p>
+        <a href="#" class="btn">See More</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer image -->
+<div class="footer-img">
+  <img src="assets/img_22.jpg" alt="Artisan pottery">
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script>
+  const villaSwiper = new Swiper('.villa-swiper', {
+    slidesPerView: 'auto',
+    centeredSlides: true,
+    spaceBetween: 14,
+    loop: true,
+    speed: 900,
+    grabCursor: true,
+    slideToClickedSlide: true,
+    observer: true,
+    observeParents: true,
+    navigation: { nextEl: '.g-next', prevEl: '.g-prev' },
+    pagination: {
+      el: '.g-frac',
+      type: 'fraction',
+      renderFraction: (c, t) =>
+        '<span class="' + c + '"></span> - <span class="' + t + '"></span>'
+    },
+    on: {
+      afterInit(sw) { requestAnimationFrame(() => sw.update()); }
+    }
+  });
+</script>
+</body>
+</html>
