@@ -133,7 +133,9 @@
   /* ---------- Other Villas ---------- */
   .others{background:#d0c0b0;padding:68px 0}
   .others h2{font-size:24px;letter-spacing:.75px;line-height:1.2;color:var(--ink);margin-bottom:40px;text-transform:uppercase}
-  .villa-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+  .villa-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:stretch}
+  .villa{display:flex;flex-direction:column}
+  .villa .btn{margin-top:auto;align-self:flex-start}
   .villa .ph{aspect-ratio:4/3;overflow:hidden;margin-bottom:22px}
   .villa .ph img{width:100%;height:100%;object-fit:cover;display:block;transition:.5s}
   .villa:hover .ph img{transform:scale(1.04)}
